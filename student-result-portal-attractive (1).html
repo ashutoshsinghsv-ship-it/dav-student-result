@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAV Student Result Portal</title><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><style>
+:root{--navy:#10233f;--blue:#2457a7;--gold:#e9b949;--bg:#f3f6fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243a}.hero{background:linear-gradient(120deg,#10233f,#2457a7);color:white;padding:30px 18px 58px;text-align:center}.crest{width:58px;height:58px;border:2px solid #ffffff88;border-radius:18px;display:grid;place-items:center;margin:0 auto 12px;font-size:25px}.hero h1{font-size:24px;margin:8px 0}.hero p{margin:6px 0;color:#dce7f8}.wrap{max-width:780px;margin:-32px auto 40px;padding:0 14px}.panel{background:white;border-radius:18px;padding:22px;box-shadow:0 12px 35px #132b5018;margin-bottom:16px}.tabs{display:flex;gap:8px;margin-bottom:18px}.tab{border:0;padding:11px 15px;border-radius:10px;background:#edf2fa;color:#263b5c;font-weight:bold;cursor:pointer}.tab.active{background:var(--navy);color:white}label{display:block;font-weight:bold;font-size:13px;margin:12px 0 6px}input,select{width:100%;padding:14px;border:1px solid #d5deeb;border-radius:10px;font-size:16px;background:white}button.primary{width:100%;border:0;background:var(--blue);color:white;padding:14px;border-radius:10px;font-weight:bold;font-size:15px;margin-top:15px;cursor:pointer}button.secondary{border:1px solid #d5deeb;background:#fff;color:#263b5c;padding:10px 12px;border-radius:9px;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}.hint,.muted{color:#718096;font-size:12px;line-height:1.5}.hidden{display:none}.result-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid #e9eef6;padding-bottom:14px}.pill{padding:7px 12px;border-radius:20px;background:#e8f7ee;color:#14723a;font-weight:bold;font-size:12px}.pill.fail{background:#fff0ee;color:#b42318}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.stat{background:#f4f7fc;padding:12px;border-radius:12px}.stat small{display:block;color:#6b7890;font-size:11px}.stat b{font-size:20px;color:var(--navy)}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #e9eef5}th{background:#f3f6fb;color:#42516a}.right{text-align:right}.status{font-size:13px;margin-top:10px;line-height:1.5}.good{color:#14723a}.bad{color:#b42318}.exam-card{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #e4eaf3;border-radius:10px;padding:11px;margin-top:9px}.exam-card small{display:block;color:#718096;margin-top:3px}.foot{text-align:center;color:#8a96a8;font-size:11px;padding:8px}@media(max-width:520px){.panel{padding:17px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:17px}.result-head{font-size:13px}}
+@media print{body{background:#fff}.hero,.tabs,#studentView,#adminView,.foot,.no-print{display:none!important}.wrap{margin:0;max-width:none}.panel{box-shadow:none;border:0}.result-head{padding-top:0}}
+
+.result-shell{overflow:hidden;border:1px solid #e4ebf5;border-radius:18px;background:#fff}
+.result-banner{background:linear-gradient(120deg,#10233f,#2457a7);color:#fff;padding:20px 18px}
+.result-banner .eyebrow{font-size:10px;letter-spacing:1.8px;opacity:.8;font-weight:700}
+.result-banner h2{font-size:21px;margin:7px 0 5px;color:#fff}
+.result-banner .identity{font-size:12px;line-height:1.7;color:#e5edfa}
+.result-body{padding:16px}
+.result-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.result-top h3{margin:0;font-size:16px;color:var(--navy)}
+.pill{white-space:nowrap;font-size:13px;padding:10px 15px;border-radius:9px;font-weight:900;letter-spacing:.5px;box-shadow:0 3px 10px #0002}.pill.fail{background:#b42318;color:#fff}.pill:not(.fail){background:#16834a;color:#fff}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.stat{border:1px solid #e6edf7;background:#f6f8fc;padding:12px 10px}
+.stat small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.stat b{display:block;font-size:19px;font-weight:800;margin-top:5px;overflow-wrap:anywhere}
+.section-title{font-size:14px;font-weight:800;color:var(--navy);margin:17px 0 7px}
+.table-wrap{overflow-x:auto;border:1px solid #e6edf5;border-radius:11px}
+table{margin:0;min-width:300px;font-size:12px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.35px}
+td{font-weight:700;color:#24344e}
+td:first-child{font-weight:700}
+.meta-table{min-width:0}
+.meta-table td:first-child{width:48%;color:#65748b;font-weight:700}
+.meta-table td:last-child{font-weight:800;color:#17243a}
+.result-note{font-size:11px;line-height:1.5;color:#718096;margin:13px 0 0}
+@media(max-width:420px){.result-body{padding:12px}.stats{gap:6px}.stat{padding:10px 7px}.stat b{font-size:16px}.result-banner{padding:17px 14px}}
+@media print{body{background:#fff!important}.result-shell{border:0;border-radius:0}.result-banner{print-color-adjust:exact;-webkit-print-color-adjust:exact}.result-body{padding:12px}.no-print{display:none!important}}
+
+/* Visual refresh: presentation only; all result fields and data logic remain unchanged. */
+.result-shell{border:1px solid #dbe5f2;border-radius:22px;box-shadow:0 16px 42px rgba(16,35,63,.12);}
+.result-banner{position:relative;isolation:isolate;overflow:hidden;padding:25px 22px;background:linear-gradient(125deg,#0b1f3a 0%,#173f72 58%,#2b67ad 100%)}
+.result-banner:before,.result-banner:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+.result-banner:before{width:210px;height:210px;right:-55px;top:-115px}
+.result-banner:after{width:145px;height:145px;right:20px;top:-82px}
+.result-banner .eyebrow{display:inline-block;padding:6px 10px;border:1px solid rgba(255,255,255,.24);border-radius:30px;background:rgba(255,255,255,.09);letter-spacing:1.4px}
+.result-banner h2{font-size:clamp(21px,4vw,27px);line-height:1.2;margin:12px 0 7px;letter-spacing:.15px}
+.result-banner .identity{font-size:12px;line-height:1.85;color:#eaf1fc}
+.result-top{align-items:flex-start;margin:12px 0 0}
+.pill{min-width:76px;text-align:center;border-radius:30px;padding:10px 14px;box-shadow:0 5px 14px rgba(0,0,0,.18)}
+.result-body{padding:20px 22px 22px;background:linear-gradient(180deg,#fff 0%,#fcfdff 100%)}
+.stats{gap:10px;margin:0 0 20px}
+.stat{position:relative;overflow:hidden;border:1px solid #e1eaf5;border-radius:15px;background:linear-gradient(145deg,#f8faff,#eef3fa);padding:14px 12px;box-shadow:0 3px 10px rgba(24,55,94,.04)}
+.stat:after{content:"";position:absolute;width:48px;height:48px;border-radius:50%;right:-20px;bottom:-24px;background:rgba(36,87,167,.07)}
+.stat small{font-size:10px;letter-spacing:.7px;color:#66758d}
+.stat b{font-size:clamp(17px,3.4vw,22px);color:#142f54;margin-top:7px}
+.section-title{display:flex;align-items:center;gap:9px;margin:21px 0 9px;font-size:14px;letter-spacing:.1px}
+.section-title:before{content:"";width:4px;height:17px;border-radius:4px;background:#d6a83d;flex:none}
+.table-wrap{border:1px solid #e2eaf4;border-radius:13px;box-shadow:0 3px 12px rgba(16,35,63,.035)}
+table{font-size:13px}
+th{padding:12px 11px;background:#edf3fb;color:#294668;font-size:10px;letter-spacing:.7px}
+td{padding:12px 11px;font-size:12px}
+tbody tr:nth-child(even){background:#f8faff}
+tbody tr:last-child td{border-bottom:0}
+.meta-table td:first-child{color:#65748b}
+.meta-table td:last-child{color:#1b3558}
+.result-note{border-top:1px dashed #dce5f0;padding-top:12px;margin-top:17px;color:#748197}
+.result-body .primary{border-radius:12px;background:linear-gradient(100deg,#173f72,#2b67ad);box-shadow:0 7px 16px rgba(36,87,167,.2);letter-spacing:.2px}
+.result-body .primary:active{transform:translateY(1px)}
+@media(max-width:520px){.result-banner{padding:20px 16px}.result-body{padding:15px 13px 17px}.stat{padding:12px 8px}.stat small{font-size:9px}.stat b{font-size:16px}.section-title{margin-top:18px}th,td{padding:10px 8px}}
+@media print{.result-shell{box-shadow:none;border:1px solid #d9e1eb}.result-banner{background:#173f72!important}.result-body{background:#fff}.stat{box-shadow:none;break-inside:avoid}.table-wrap{box-shadow:none;break-inside:avoid}.result-body .primary{display:none!important}}
+
+</style></head><body><header class="hero"><div class="crest">✦</div><div style="font-size:12px;letter-spacing:2px">DAV PUBLIC SCHOOL</div><h1>STUDENT RESULT PORTAL</h1><p>Surya Vihar, Sasan, Singrauli (M.P.)</p><p>View examination results securely</p></header><main class="wrap"><section class="panel"><div class="tabs"><button class="tab active" id="studentTab" onclick="showTab('student')">Student Result</button><button class="tab" id="adminTab" onclick="showTab('admin')">Admin Panel</button></div>
+<div id="studentView"><h2 style="margin:0 0 5px">Check Your Result</h2><p class="muted">Select the examination first, then enter your roll number and admission number.</p><label for="examSelect">Select Examination / Session</label><select id="examSelect"><option value="">Loading saved examinations…</option></select><label for="roll">Examination Roll Number</label><input id="roll" inputmode="numeric" placeholder="Enter roll number"><label for="adm">Admission Number</label><input id="adm" placeholder="Enter admission number"><button class="primary" onclick="lookup()">View Result</button><div id="error" class="status bad"></div></div>
+<div id="adminView" class="hidden"><div id="adminLock"><h2 style="margin:0 0 5px">Admin Login</h2><p class="muted">Only authorized staff can manage Green Sheets.</p><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter admin password"><button class="primary" onclick="unlockAdmin()">Unlock Admin Panel</button><div id="loginStatus" class="status bad"></div></div><div id="adminTools" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">Manage Green Sheets</h2><button class="secondary" onclick="lockAdmin()">Logout</button></div><p class="muted">Upload each examination once. Previously saved examinations will remain in this browser's database.</p><label for="examName">Exam title (e.g. Half Yearly Examination)</label><input id="examName" placeholder="Enter exam name"><label for="sessionName">Session / Class / Section (e.g. 2026–27 · VIII-B)</label><input id="sessionName" placeholder="Enter session, class and section"><label for="file">Green Sheet Excel (.xlsx / .xls)</label><input id="file" type="file" accept=".xlsx,.xls"><button class="primary" onclick="loadSheet()">Save This Green Sheet</button><div id="adminStatus" class="status"></div><h3 style="margin:22px 0 8px">Saved examinations</h3><div id="savedList"><p class="muted">No examinations saved yet.</p></div><p class="hint">Important: This standalone version stores data in this browser on this device. To make uploaded results available to students on their own phones, connect a hosted database and secure admin login before publishing.</p></div></div></section><section id="result" class="panel hidden"></section><div class="foot">DAV Public School · Result data is confidential · Contact the school office for discrepancies.</div></main>
+<script>
+const DB_NAME='dav_result_portal_v2',STORE='exams';let db;function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id'});req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}function allExams(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.savedAt-a.savedAt));r.onerror=()=>reject(r.error)})}function saveExam(exam){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(exam);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}function deleteExam(id){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+let adminUnlocked=false;function showTab(t){document.getElementById('studentView').classList.toggle('hidden',t!=='student');document.getElementById('adminView').classList.toggle('hidden',t!=='admin');document.getElementById('studentTab').classList.toggle('active',t==='student');document.getElementById('adminTab').classList.toggle('active',t==='admin');if(t==='admin'&&adminUnlocked)renderSaved()}async function unlockAdmin(){const val=document.getElementById('adminPassword').value;const status=document.getElementById('loginStatus');try{const bytes=new TextEncoder().encode(val);const digest=await crypto.subtle.digest('SHA-256',bytes);const hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hash==='eaf26ce1e94438cf18ba5a2dec5a801f702d4b8c8aa311ef93cab9361f886d71'){adminUnlocked=true;document.getElementById('adminLock').classList.add('hidden');document.getElementById('adminTools').classList.remove('hidden');document.getElementById('adminPassword').value='';status.textContent='';renderSaved()}else{status.textContent='Incorrect password.';document.getElementById('adminPassword').value=''}}catch(e){status.textContent='Secure password check unavailable in this browser. Open the page on HTTPS.'}}function lockAdmin(){adminUnlocked=false;document.getElementById('adminTools').classList.add('hidden');document.getElementById('adminLock').classList.remove('hidden');document.getElementById('adminPassword').value='';document.getElementById('loginStatus').textContent=''}
+function makeId(){return 'exam_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)}
+function normHead(v){return String(v??'').toLowerCase().replace(/[\s._()%-]+/g,'').replace(/[^a-z0-9]/g,'')}
+function parseRows(a){
+ const headerIndex=a.findIndex(row=>row&&row.some(c=>/exam\s*roll|roll\s*no/i.test(String(c??''))));
+ if(headerIndex<0)throw Error('Green Sheet header row not found. Make sure the sheet has an "Exam Roll" heading.');
+ const h=a[headerIndex]||[], hn=h.map(normHead), find=(re)=>hn.findIndex(c=>re.test(c));
+ const rollCol=find(/^(exam)?roll(no|number)?$/),nameCol=find(/^(nameofcandidate|studentname|name)/),admCol=find(/^(admno|admnumber|admissionno|admissionnumber)$/),houseCol=find(/^house$/),attCol=find(/^att/);
+ if(rollCol<0||nameCol<0||admCol<0)throw Error('Required columns missing. Need Exam Roll, Name of Candidate and ADM NO headings.');
+ const totalCol=find(/^total/),pctCol=find(/^(per|percentage)|^%/),gradeCol=find(/^grade$/),gradeECol=find(/grade.*e|nograde/),rankCol=find(/classrank|^rank$/),resultCol=find(/passfail|^result$/);
+ const subjectDefs=[
+  {name:'English',re:/^eng/},{name:'Hindi',re:/^hindi/},{name:'Sanskrit',re:/^(skt|sanskrit)/},
+  {name:'Mathematics',re:/^math/},{name:'Science',re:/^sci/},{name:'Social Science',re:/^(sst|social)/},
+  {name:'Naitik Shiksha',re:/^(naitik|naitikshiksha|ns)/}
+ ];
+ const subjectCols=subjectDefs.map(d=>{const i=hn.findIndex(c=>d.re.test(c));return i<0?null:{name:d.name,mark:i,grade:i+1,max:(String(h[i]??'').match(/\((\d+)\)/)||[])[1]||''}}).filter(Boolean);
+ const extras=[];
+ const out=[];
+ for(let i=headerIndex+1;i<a.length;i++){
+  const x=a[i];if(!x||x[rollCol]==null||x[nameCol]==null||String(x[rollCol]).trim()===''||String(x[nameCol]).trim()==='')continue;
+  const val=(idx)=>idx>=0&&idx<x.length?x[idx]:null;
+  const subjects=subjectCols.map(d=>({name:d.name,marks:val(d.mark),grade:val(d.grade),max:d.max}));
+  const total=val(totalCol), pct=val(pctCol), gradeE=val(gradeECol), result=val(resultCol);
+  out.push({roll:String(val(rollCol)).trim(),name:String(val(nameCol)).trim(),adm:String(val(admCol)??'').trim(),house:val(houseCol),attendance:val(attCol),subjects,extras,total,pct,grade:val(gradeCol),gradeE,rank:val(rankCol),result});
+ }
+ if(!out.length)throw Error('No student rows found below the Green Sheet header.');
+ return out;
+}
+function keyText(v){let s=String(v??'').trim().toUpperCase().replace(/\s+/g,'');if(/^\d+(?:\.0+)?$/.test(s))s=String(Number(s));return s}
+
+function loadSheet(){const f=document.getElementById('file').files[0],s=document.getElementById('adminStatus'),title=document.getElementById('examName').value.trim(),session=document.getElementById('sessionName').value.trim();s.className='status bad';if(!title||!session||!f){s.textContent='Please enter exam title, session/class and select the Green Sheet.';return}const r=new FileReader();r.onload=async e=>{try{const wb=XLSX.read(e.target.result,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]],a=XLSX.utils.sheet_to_json(ws,{header:1,defval:null}),students=parseRows(a);if(!students.length)throw Error('No student records found. Check the Green Sheet layout.');const duplicate=students.length!==new Set(students.map(x=>x.roll+'|'+x.adm.toLowerCase())).size;if(duplicate)throw Error('Duplicate roll number and admission number combination found. Please correct the sheet.');const exam={id:makeId(),title,session,students,count:students.length,savedAt:Date.now(),sourceName:f.name};await saveExam(exam);s.className='status good';s.textContent=`Saved successfully: ${students.length} student records detected. This examination has been added without replacing older examinations.`;document.getElementById('file').value='';await refreshSelect();await renderSaved()}catch(err){s.textContent=err.message||'Could not read this workbook. Please check the Excel format.'}};r.readAsArrayBuffer(f)}
+async function refreshSelect(){const sel=document.getElementById('examSelect'),exams=await allExams();sel.innerHTML='<option value="">Choose an examination</option>'+exams.map(x=>`<option value="${esc(x.id)}">${esc(x.title)} — ${esc(x.session)}</option>`).join('')}
+async function renderSaved(){const el=document.getElementById('savedList'),exams=await allExams();if(!exams.length){el.innerHTML='<p class="muted">No examinations saved yet.</p>';return}el.innerHTML=exams.map(x=>`<div class="exam-card"><div><b>${esc(x.title)}</b><small>${esc(x.session)} · ${x.count} students · ${new Date(x.savedAt).toLocaleDateString()}</small></div><button class="secondary" onclick="removeExam('${esc(x.id)}')">Delete</button></div>`).join('')}
+async function removeExam(id){if(!confirm('Delete this saved examination and its student results from this browser?'))return;await deleteExam(id);await refreshSelect();await renderSaved();document.getElementById('result').classList.add('hidden')}
+function esc(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function lookup(){
+ const roll=document.getElementById('roll').value.trim(),adm=document.getElementById('adm').value.trim(),examId=document.getElementById('examSelect').value,err=document.getElementById('error'),box=document.getElementById('result');
+ err.textContent='';box.classList.add('hidden');
+ if(!examId){err.textContent='Please select an examination.';return}
+ if(!roll||!adm){err.textContent='Enter both roll number and admission number.';return}
+ const exam=(await allExams()).find(x=>x.id===examId);
+ if(!exam){err.textContent='Selected examination is unavailable.';return}
+ const rollMatch=exam.students.find(x=>keyText(x.roll)===keyText(roll));
+ const st=rollMatch&&keyText(rollMatch.adm)===keyText(adm)?rollMatch:null;
+ if(!st){err.textContent=rollMatch?`Roll number found, but admission number does not match. Excel record has admission number: ${rollMatch.adm}.`:'Record not found in the selected examination. Check the selected exam/session and roll number.';return}
+ const pass=String(st.result??'').toUpperCase().includes('PASS')&&!String(st.result??'').toUpperCase().includes('FAIL');
+ const pct=st.pct==null?'—':(Number.isFinite(Number(st.pct))?Number(st.pct).toFixed(2)+'%':String(st.pct));
+ const subjects=(st.subjects||[]).filter(a=>a.name);
+ const extras=(st.extras||[]).filter(a=>a.value!=null&&a.value!=='');
+ const marksRows=subjects.map(a=>`<tr><td>${esc(a.name)}</td><td class="right">${esc(a.marks)}</td><td class="right">${esc(a.grade)}</td></tr>`).join('');
+ const extraRows=extras.map(a=>`<tr><td>${esc(a.name)}</td><td class="right" colspan="2">${esc(a.value)}</td></tr>`).join('');
+ const details=[['Attendance',st.attendance],['Overall Grade',st.grade],['No. of E Grades',st.gradeE],['Class Rank',st.rank],['House',st.house],['Final Result',st.result]].filter(a=>a[1]!=null&&a[1]!=='');
+ box.innerHTML=`<div class="result-shell"><div class="result-banner"><div class="eyebrow">DAV PUBLIC SCHOOL · OFFICIAL RESULT</div><div class="result-top"><div><h2>${esc(st.name)}</h2><div class="identity">Roll No. <b>${esc(st.roll)}</b> &nbsp;|&nbsp; Admission No. <b>${esc(st.adm)}</b><br>${esc(exam.session)}<br>${esc(exam.title)}</div></div><span class="pill ${pass?'':'fail'}">${pass?'PASS':'FAIL'}</span></div></div><div class="result-body"><div class="stats"><div class="stat"><small>Total Marks</small><b>${esc(st.total)}</b></div><div class="stat"><small>Percentage</small><b>${esc(pct)}</b></div><div class="stat"><small>Class Rank</small><b>${esc(st.rank)}</b></div></div><div class="section-title">Subject-wise Performance</div><div class="table-wrap"><table><thead><tr><th>Subject</th><th class="right">Marks</th><th class="right">Grade</th></tr></thead><tbody>${marksRows||'<tr><td colspan="3">Subject details not available</td></tr>'}${extraRows}</tbody></table></div><div class="section-title">Overall Performance & Attendance</div><div class="table-wrap"><table class="meta-table"><tbody>${details.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td></tr>`).join('')}</tbody></table></div><p class="result-note">This result is generated from the school's uploaded Green Sheet. Please contact the school office for any discrepancy.</p><button class="primary no-print" onclick="window.print()">Print / Save as PDF</button></div></div>`;
+ box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth'});
+}
+(async()=>{try{await openDB();await refreshSelect();}catch(e){document.getElementById('error').textContent='This browser does not support local result storage.'}})();
+</script></body></html>
